@@ -1,0 +1,71 @@
+========================================================
+  Orange Syntax + Intermediate Code Generator (A4)
+  File: tests/a4_test05_while_break_continue.og
+========================================================
+
+  Parse completed successfully (no errors).
+
+
+========================================================
+  Input Source Program
+========================================================
+     1 | # A4 Test 05: while with break/continue
+     2 | int i = 0;
+     3 | int sum = 0;
+     4 | while (i < 10) {
+     5 |     if (i == 5) {
+     6 |         i = i + 1;
+     7 |         continue;
+     8 |     }
+     9 |     if (i == 8) {
+    10 |         break;
+    11 |     }
+    12 |     sum = sum + i;
+    13 |     i = i + 1;
+    14 | }
+========================================================
+
+========================================================
+  Generated Intermediate Code (3AC Quadruples)
+========================================================
+  Row  | op                   | arg1                 | arg2                 | result              
+  ------+----------------------+----------------------+----------------------+----------------------
+  1    | decl                 | int                  | -                    | i                   
+  2    | =                    | 0                    | -                    | i                   
+  3    | decl                 | int                  | -                    | sum                 
+  4    | =                    | 0                    | -                    | sum                 
+  5    | label                | -                    | -                    | L1                  
+  6    | <                    | i                    | 10                   | t1                  
+  7    | ifFalse              | t1                   | -                    | L2                  
+  8    | ==                   | i                    | 5                    | t2                  
+  9    | ifFalse              | t2                   | -                    | L3                  
+  10   | +                    | i                    | 1                    | t3                  
+  11   | =                    | t3                   | -                    | i                   
+  12   | goto                 | -                    | -                    | L1                  
+  13   | label                | -                    | -                    | L3                  
+  14   | ==                   | i                    | 8                    | t4                  
+  15   | ifFalse              | t4                   | -                    | L4                  
+  16   | goto                 | -                    | -                    | L2                  
+  17   | label                | -                    | -                    | L4                  
+  18   | +                    | sum                  | i                    | t5                  
+  19   | =                    | t5                   | -                    | sum                 
+  20   | +                    | i                    | 1                    | t6                  
+  21   | =                    | t6                   | -                    | i                   
+  22   | goto                 | -                    | -                    | L1                  
+  23   | label                | -                    | -                    | L2                  
+========================================================
+
+========================================================
+  Additional Compiler Information
+========================================================
+  Parser type      : LALR(1)
+  Generator        : GNU Bison
+  Grammar          : Conflict-free (resolved from A2)
+  Conflicts fixed  : 2 (1 reduce/reduce, 1 shift/reduce)
+  Error recovery   : Panic-mode (sync on SEMICOLON)
+  AST nodes        : 39 types defined
+  Derivation steps : 103 reductions recorded
+  IR format        : 3AC quadruples (op,arg1,arg2,result)
+  IR rows          : 23
+  Codegen issues   : 0
+========================================================

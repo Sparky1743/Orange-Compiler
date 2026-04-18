@@ -1,0 +1,7 @@
+# A4 Test 03: Simple if
+int x = 10;
+int y = 20;
+int max = 0;
+if (x > y) {
+    max = x;
+}

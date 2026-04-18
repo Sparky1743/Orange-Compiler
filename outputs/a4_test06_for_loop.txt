@@ -1,0 +1,55 @@
+========================================================
+  Orange Syntax + Intermediate Code Generator (A4)
+  File: tests/a4_test06_for_loop.og
+========================================================
+
+  Parse completed successfully (no errors).
+
+
+========================================================
+  Input Source Program
+========================================================
+     1 | # A4 Test 06: for loop
+     2 | int i = 0;
+     3 | int total = 0;
+     4 | for (i = 0; i < 5; i = i + 1) {
+     5 |     total = total + i;
+     6 | }
+========================================================
+
+========================================================
+  Generated Intermediate Code (3AC Quadruples)
+========================================================
+  Row  | op                   | arg1                 | arg2                 | result              
+  ------+----------------------+----------------------+----------------------+----------------------
+  1    | decl                 | int                  | -                    | i                   
+  2    | =                    | 0                    | -                    | i                   
+  3    | decl                 | int                  | -                    | total               
+  4    | =                    | 0                    | -                    | total               
+  5    | =                    | 0                    | -                    | i                   
+  6    | label                | -                    | -                    | L1                  
+  7    | <                    | i                    | 5                    | t1                  
+  8    | ifFalse              | t1                   | -                    | L3                  
+  9    | +                    | total                | i                    | t2                  
+  10   | =                    | t2                   | -                    | total               
+  11   | label                | -                    | -                    | L2                  
+  12   | +                    | i                    | 1                    | t3                  
+  13   | =                    | t3                   | -                    | i                   
+  14   | goto                 | -                    | -                    | L1                  
+  15   | label                | -                    | -                    | L3                  
+========================================================
+
+========================================================
+  Additional Compiler Information
+========================================================
+  Parser type      : LALR(1)
+  Generator        : GNU Bison
+  Grammar          : Conflict-free (resolved from A2)
+  Conflicts fixed  : 2 (1 reduce/reduce, 1 shift/reduce)
+  Error recovery   : Panic-mode (sync on SEMICOLON)
+  AST nodes        : 39 types defined
+  Derivation steps : 64 reductions recorded
+  IR format        : 3AC quadruples (op,arg1,arg2,result)
+  IR rows          : 15
+  Codegen issues   : 0
+========================================================

@@ -1,0 +1,23 @@
+# ============================================
+# Test 10: Error Recovery and Diagnostics
+# Tests Part 5: meaningful error messages
+# The parser should recover from errors using
+# panic-mode (sync on semicolons) and continue
+# parsing the rest of the file.
+# ============================================
+
+# Valid declaration
+int x = 10;
+
+# Error: missing semicolon (recovery expected)
+int y = 20 30;
+
+# Valid after recovery
+int z = 40;
+
+# Error: malformed expression
+float bad = * 5;
+
+# Valid after recovery
+bool ok = true;
+

@@ -1,0 +1,27 @@
+# ============================================
+# Test 1: Basic Variable Declarations & Types
+# Tests: keywords, type keywords, identifiers,
+#        integer/float literals, assignment, semicolons
+# ============================================
+
+# Primitive variable declarations
+int count = 0;
+int age = 25;
+float pi = 3.14;
+float temperature = 0.5;
+bool is_active = true;
+bool done = false;
+string name = "Orange";
+
+# Declaration without initialization (defaults)
+int x;
+float y;
+bool flag;
+string message;
+
+# Immutable bindings with let
+let MAX_SIZE = 100;
+let GREETING = "Hello, World!";
+
+# Dict declaration
+dict profile = {"username": "test_user", "level": 42};

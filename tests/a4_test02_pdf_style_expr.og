@@ -1,0 +1,5 @@
+# A4 Test 02: Expression from assignment handout style
+int a;
+int b = 7;
+int c = 4;
+a = b * -c + b * -c;

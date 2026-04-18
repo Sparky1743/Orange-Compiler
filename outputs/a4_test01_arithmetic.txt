@@ -1,0 +1,55 @@
+========================================================
+  Orange Syntax + Intermediate Code Generator (A4)
+  File: tests/a4_test01_arithmetic.og
+========================================================
+
+  Parse completed successfully (no errors).
+
+
+========================================================
+  Input Source Program
+========================================================
+     1 | # A4 Test 01: Arithmetic and temporaries
+     2 | int a = 5;
+     3 | int b = 3;
+     4 | int c = 2;
+     5 | int d = a + b * c;
+     6 | int e = (a + b) * (c + 1);
+========================================================
+
+========================================================
+  Generated Intermediate Code (3AC Quadruples)
+========================================================
+  Row  | op                   | arg1                 | arg2                 | result              
+  ------+----------------------+----------------------+----------------------+----------------------
+  1    | decl                 | int                  | -                    | a                   
+  2    | =                    | 5                    | -                    | a                   
+  3    | decl                 | int                  | -                    | b                   
+  4    | =                    | 3                    | -                    | b                   
+  5    | decl                 | int                  | -                    | c                   
+  6    | =                    | 2                    | -                    | c                   
+  7    | decl                 | int                  | -                    | d                   
+  8    | *                    | b                    | c                    | t1                  
+  9    | +                    | a                    | t1                   | t2                  
+  10   | =                    | t2                   | -                    | d                   
+  11   | decl                 | int                  | -                    | e                   
+  12   | +                    | a                    | b                    | t3                  
+  13   | +                    | c                    | 1                    | t4                  
+  14   | *                    | t3                   | t4                   | t5                  
+  15   | =                    | t5                   | -                    | e                   
+========================================================
+
+========================================================
+  Additional Compiler Information
+========================================================
+  Parser type      : LALR(1)
+  Generator        : GNU Bison
+  Grammar          : Conflict-free (resolved from A2)
+  Conflicts fixed  : 2 (1 reduce/reduce, 1 shift/reduce)
+  Error recovery   : Panic-mode (sync on SEMICOLON)
+  AST nodes        : 39 types defined
+  Derivation steps : 63 reductions recorded
+  IR format        : 3AC quadruples (op,arg1,arg2,result)
+  IR rows          : 15
+  Codegen issues   : 0
+========================================================

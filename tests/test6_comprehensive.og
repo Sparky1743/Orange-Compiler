@@ -1,0 +1,127 @@
+# ============================================
+# Test 6: Comprehensive Orange Program
+# Tests: All language features together —
+#        declarations, types, arrays, dicts,
+#        user-defined types, functions, control
+#        flow, exception handling, built-ins
+# ============================================
+
+# ---- Global Constants ----
+let VERSION = 1;
+let MAX_PLAYERS = 100;
+
+# ---- User-Defined Type (Section 4.4) ----
+type Player { "name": string, "score": int, "active": bool };
+
+# ---- Array Declarations (Section 4.2) ----
+int[] scores;
+scores = new int[5];
+string[][] grid;
+int[] primes = [2, 3, 5, 7, 11];
+
+# ---- Dictionary (Section 4.3) ----
+dict config = {"mode": "arcade", "difficulty": 3};
+
+# ---- Global Variables ----
+int total_score = 0;
+float average = 0.0;
+bool game_over = false;
+
+# ---- Helper Function: Calculate Bonus ----
+fun calculate_bonus(base_score: int, multiplier: int): int {
+    return base_score * multiplier;
+}
+
+# ---- Recursive Function: Power ----
+fun power(base: int, exp: int): int {
+    if (exp <= 0) {
+        return 1;
+    }
+    return base * power(base, exp - 1);
+}
+
+# ---- Function with String Operations ----
+fun format_player(name: string, score: int): string {
+    return name ++ ": " ++ str(score) ++ " points";
+}
+
+# ---- Main Execution Flow ----
+int player_count = 3;
+int round = 1;
+
+while (round <= 5 and game_over == false) {
+    int round_score = round * 10;
+
+    if (round_score >= 40) {
+        total_score = total_score + calculate_bonus(round_score, 2);
+    } else {
+        total_score = total_score + round_score;
+    }
+
+    # Exponentiation test
+    int pow_result = 2 ** round;
+
+    # String concatenation
+    string status = "Round " ++ str(round) ++ " complete";
+    println(status);
+
+    if (total_score >= 200 or round == 5) {
+        game_over = true;
+        break;
+    }
+
+    round = round + 1;
+}
+
+# ---- Exception Handling ----
+try {
+    int parsed = parseInt("42");
+    println("Parsed: " ++ str(parsed));
+} except {
+    println("Failed to parse integer");
+}
+
+# ---- Array Operations ----
+int array_len = len(primes);
+int first_prime = primes[0];
+
+# ---- Dict Operations ----
+string game_mode = config["mode"];
+
+# ---- Type Instantiation ----
+Player p1 = Player { "name": "Alice", "score": total_score, "active": true };
+
+# ---- Final Output ----
+println("Game Over!");
+println("Total Score: " ++ str(total_score));
+println(format_player("Alice", total_score));
+println("Array length: " ++ str(array_len));
+println("First prime: " ++ str(first_prime));
+println("Mode: " ++ game_mode);
+
+# ---- Nested Scoping and Shadowing (Section 5.3) ----
+int x = 10;
+fun shadow_test(val: int): int {
+    int x = 5;
+    if (val > 0) {
+        int x = 1;
+        return val + x;
+    }
+    return val + x;
+}
+int shadow_result = shadow_test(100);
+println("Shadow result: " ++ str(shadow_result));
+
+# ---- Float Arithmetic ----
+float f1 = 3.14;
+float f2 = 2.71;
+float f3 = f1 + f2;
+float f4 = f1 * f2;
+float f5 = f1 / f2;
+
+# ---- Boolean Logic ----
+bool a = true and true;
+bool b = true or false;
+bool c = 5 != 10;
+bool d = 3 >= 3;
+bool e = 7 < 8;

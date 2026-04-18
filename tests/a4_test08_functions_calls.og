@@ -1,0 +1,11 @@
+# A4 Test 08: functions, return, and calls
+fun add(a: int, b: int): int {
+    return a + b;
+}
+
+fun square(x: int): int {
+    return x * x;
+}
+
+int p = add(10, 20);
+int q = square(p);

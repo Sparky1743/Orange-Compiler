@@ -1,0 +1,61 @@
+========================================================
+  Orange Syntax + Intermediate Code Generator (A4)
+  File: tests/a4_test10_codegen_diagnostics.og
+========================================================
+
+  Parse completed successfully (no errors).
+
+
+========================================================
+  Input Source Program
+========================================================
+     1 | # A4 Test 10: unsupported/diagnostic path
+     2 | # Dict literals and try/except trigger codegen diagnostics while parser succeeds.
+     3 | dict profile = {"name": "orange", "score": 10};
+     4 | try {
+     5 |     int x = parseInt("abc");
+     6 | } except {
+     7 |     int x = 0;
+     8 | }
+========================================================
+
+========================================================
+  Generated Intermediate Code (3AC Quadruples)
+========================================================
+  Row  | op                   | arg1                 | arg2                 | result              
+  ------+----------------------+----------------------+----------------------+----------------------
+  1    | decl                 | dict                 | -                    | profile             
+  2    | =                    | <?>                  | -                    | profile             
+  3    | try                  | -                    | -                    | -                   
+  4    | decl                 | int                  | -                    | x                   
+  5    | param                | "abc"                | -                    | -                   
+  6    | call                 | parseInt             | 1                    | t1                  
+  7    | =                    | t1                   | -                    | x                   
+  8    | except               | -                    | -                    | -                   
+  9    | decl                 | int                  | -                    | x                   
+  10   | =                    | 0                    | -                    | x                   
+========================================================
+
+========================================================
+  Code Generation Diagnostics
+========================================================
+  Total code generation issues: 2
+
+   1. Line 3    : Unsupported construct for current IR phase: DictLiteral
+   2. Line 8    : try/except semantics are approximated in current IR
+========================================================
+
+========================================================
+  Additional Compiler Information
+========================================================
+  Parser type      : LALR(1)
+  Generator        : GNU Bison
+  Grammar          : Conflict-free (resolved from A2)
+  Conflicts fixed  : 2 (1 reduce/reduce, 1 shift/reduce)
+  Error recovery   : Panic-mode (sync on SEMICOLON)
+  AST nodes        : 39 types defined
+  Derivation steps : 47 reductions recorded
+  IR format        : 3AC quadruples (op,arg1,arg2,result)
+  IR rows          : 10
+  Codegen issues   : 2
+========================================================

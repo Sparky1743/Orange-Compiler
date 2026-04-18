@@ -1,0 +1,92 @@
+# ============================================
+# Test 9: Assignment 3 Feature Showcase
+# Tests all A3 requirements:
+#   Part 1: LALR(1) automaton (conflict-free)
+#   Part 2: Conflict resolution demo
+#   Part 3: AST + reverse derivation
+#   Part 5: Error recovery (error productions)
+# ============================================
+
+# --- Variable declarations (keyword types) ---
+int counter = 0;
+float ratio = 1.618;
+bool ready = true;
+string label = "test";
+
+# --- User-defined type (ID ID syntax, conflict 1 fix) ---
+type Point { "x": int, "y": int };
+Point origin;
+Point p1 = Point { "x": 10, "y": 20 };
+
+# --- Array declarations ---
+int[] numbers = [1, 2, 3, 4, 5];
+string[] names;
+
+# --- Dictionary (using [] access, conflict 2 fix) ---
+dict settings = {"volume": 80, "brightness": 50};
+int vol = settings["volume"];
+
+# --- Let bindings ---
+let PI = 3;
+let MSG = "hello";
+
+# --- Function declarations ---
+fun add(a: int, b: int): int {
+    return a + b;
+}
+
+fun greet(name: string): string {
+    return "Hello, " ++ name;
+}
+
+# --- Control flow ---
+int i = 0;
+while (i < 10) {
+    if (i == 5) {
+        break;
+    }
+    i = i + 1;
+}
+
+# --- If-else ---
+if (counter >= 0) {
+    counter = counter + 1;
+} else {
+    counter = 0;
+}
+
+# --- Try-except ---
+try {
+    int result = add(10, 20);
+} except {
+    counter = -1;
+}
+
+# --- Expressions: all operators ---
+int a = 2 + 3;
+int b = 10 - 4;
+int c = 3 * 7;
+int d = 20 / 4;
+int e = 17 % 5;
+int f = 2 ** 8;
+string g = "foo" ++ "bar";
+bool h = 3 < 5;
+bool j = 10 > 2;
+bool k = 5 <= 5;
+bool l = 7 >= 3;
+bool m = 1 == 1;
+bool n = 1 != 2;
+bool o = true and false;
+bool p = true or false;
+int q = -42;
+
+# --- Function calls and indexing ---
+int sum = add(a, b);
+int first = numbers[0];
+
+# --- Nested expressions ---
+int complex = (a + b) * (c - d) / (e + 1);
+
+# --- Array creation ---
+int[] arr = new int[10];
+

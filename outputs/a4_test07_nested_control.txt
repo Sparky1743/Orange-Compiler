@@ -1,0 +1,81 @@
+========================================================
+  Orange Syntax + Intermediate Code Generator (A4)
+  File: tests/a4_test07_nested_control.og
+========================================================
+
+  Parse completed successfully (no errors).
+
+
+========================================================
+  Input Source Program
+========================================================
+     1 | # A4 Test 07: nested loops and conditionals
+     2 | int i = 0;
+     3 | int j = 0;
+     4 | int count = 0;
+     5 | for (i = 0; i < 3; i = i + 1) {
+     6 |     j = 0;
+     7 |     while (j < 2) {
+     8 |         if (i == j) {
+     9 |             count = count + 1;
+    10 |         } else {
+    11 |             count = count + 2;
+    12 |         }
+    13 |         j = j + 1;
+    14 |     }
+    15 | }
+========================================================
+
+========================================================
+  Generated Intermediate Code (3AC Quadruples)
+========================================================
+  Row  | op                   | arg1                 | arg2                 | result              
+  ------+----------------------+----------------------+----------------------+----------------------
+  1    | decl                 | int                  | -                    | i                   
+  2    | =                    | 0                    | -                    | i                   
+  3    | decl                 | int                  | -                    | j                   
+  4    | =                    | 0                    | -                    | j                   
+  5    | decl                 | int                  | -                    | count               
+  6    | =                    | 0                    | -                    | count               
+  7    | =                    | 0                    | -                    | i                   
+  8    | label                | -                    | -                    | L1                  
+  9    | <                    | i                    | 3                    | t1                  
+  10   | ifFalse              | t1                   | -                    | L3                  
+  11   | =                    | 0                    | -                    | j                   
+  12   | label                | -                    | -                    | L4                  
+  13   | <                    | j                    | 2                    | t2                  
+  14   | ifFalse              | t2                   | -                    | L5                  
+  15   | ==                   | i                    | j                    | t3                  
+  16   | ifFalse              | t3                   | -                    | L6                  
+  17   | +                    | count                | 1                    | t4                  
+  18   | =                    | t4                   | -                    | count               
+  19   | goto                 | -                    | -                    | L7                  
+  20   | label                | -                    | -                    | L6                  
+  21   | +                    | count                | 2                    | t5                  
+  22   | =                    | t5                   | -                    | count               
+  23   | label                | -                    | -                    | L7                  
+  24   | +                    | j                    | 1                    | t6                  
+  25   | =                    | t6                   | -                    | j                   
+  26   | goto                 | -                    | -                    | L4                  
+  27   | label                | -                    | -                    | L5                  
+  28   | label                | -                    | -                    | L2                  
+  29   | +                    | i                    | 1                    | t7                  
+  30   | =                    | t7                   | -                    | i                   
+  31   | goto                 | -                    | -                    | L1                  
+  32   | label                | -                    | -                    | L3                  
+========================================================
+
+========================================================
+  Additional Compiler Information
+========================================================
+  Parser type      : LALR(1)
+  Generator        : GNU Bison
+  Grammar          : Conflict-free (resolved from A2)
+  Conflicts fixed  : 2 (1 reduce/reduce, 1 shift/reduce)
+  Error recovery   : Panic-mode (sync on SEMICOLON)
+  AST nodes        : 39 types defined
+  Derivation steps : 137 reductions recorded
+  IR format        : 3AC quadruples (op,arg1,arg2,result)
+  IR rows          : 32
+  Codegen issues   : 0
+========================================================

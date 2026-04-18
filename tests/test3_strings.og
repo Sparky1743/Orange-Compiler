@@ -1,0 +1,26 @@
+# ============================================
+# Test 3: String Literals and Escape Sequences
+# Tests: basic strings, \n, \t, \\, \",
+#        empty strings, concatenation
+# ============================================
+
+# Basic string literal
+string s1 = "Hello, Orange!";
+
+# Escape sequences
+string s2 = "Line one\nLine two";
+string s3 = "Column1\tColumn2";
+string s4 = "A backslash: \\";
+string s5 = "She said \"hello\"";
+
+# Empty string
+string s6 = "";
+
+# String with all escapes combined
+string s7 = "Path: C:\\Users\\test\tName: \"Orange\"\n";
+
+# String concatenation with escape sequences
+string s8 = "Hello\n" ++ "World\n";
+
+# Long string
+string s9 = "This is a somewhat longer string to test the scanner handles arbitrary length text correctly within the buffer";

@@ -1,0 +1,29 @@
+# ============================================
+# Test 4: Lexical Error Recovery
+# Tests: illegal characters, malformed integers,
+#        unterminated strings (scanner should
+#        report errors and continue processing)
+# ============================================
+
+# --- Error: Illegal characters ---
+# The @ and $ characters are not part of Orange
+int x = 10;
+int y = x @ 5;
+int z = $100;
+
+# --- Error: Malformed integer with leading zero ---
+int bad1 = 007;
+int bad2 = 042;
+int good = 0;
+
+# --- Valid tokens after errors (scanner should recover) ---
+int recovered = 99;
+string msg = "still working";
+
+# --- Error: Unterminated string (newline before closing quote) ---
+string broken = "this string has no end
+int after_broken = 1;
+
+# --- More valid code after all errors ---
+bool final_check = true;
+println("Error recovery test complete");

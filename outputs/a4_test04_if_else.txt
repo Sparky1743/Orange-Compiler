@@ -1,0 +1,52 @@
+========================================================
+  Orange Syntax + Intermediate Code Generator (A4)
+  File: tests/a4_test04_if_else.og
+========================================================
+
+  Parse completed successfully (no errors).
+
+
+========================================================
+  Input Source Program
+========================================================
+     1 | # A4 Test 04: if-else with assignments
+     2 | int marks = 75;
+     3 | string grade;
+     4 | if (marks >= 80) {
+     5 |     grade = "A";
+     6 | } else {
+     7 |     grade = "B";
+     8 | }
+========================================================
+
+========================================================
+  Generated Intermediate Code (3AC Quadruples)
+========================================================
+  Row  | op                   | arg1                 | arg2                 | result              
+  ------+----------------------+----------------------+----------------------+----------------------
+  1    | decl                 | int                  | -                    | marks               
+  2    | =                    | 75                   | -                    | marks               
+  3    | decl                 | string               | -                    | grade               
+  4    | >=                   | marks                | 80                   | t1                  
+  5    | ifFalse              | t1                   | -                    | L1                  
+  6    | =                    | "A"                  | -                    | grade               
+  7    | goto                 | -                    | -                    | L2                  
+  8    | label                | -                    | -                    | L1                  
+  9    | =                    | "B"                  | -                    | grade               
+  10   | label                | -                    | -                    | L2                  
+========================================================
+
+========================================================
+  Additional Compiler Information
+========================================================
+  Parser type      : LALR(1)
+  Generator        : GNU Bison
+  Grammar          : Conflict-free (resolved from A2)
+  Conflicts fixed  : 2 (1 reduce/reduce, 1 shift/reduce)
+  Error recovery   : Panic-mode (sync on SEMICOLON)
+  AST nodes        : 39 types defined
+  Derivation steps : 48 reductions recorded
+  IR format        : 3AC quadruples (op,arg1,arg2,result)
+  IR rows          : 10
+  Codegen issues   : 0
+========================================================

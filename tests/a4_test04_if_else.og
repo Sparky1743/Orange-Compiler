@@ -1,0 +1,8 @@
+# A4 Test 04: if-else with assignments
+int marks = 75;
+string grade;
+if (marks >= 80) {
+    grade = "A";
+} else {
+    grade = "B";
+}

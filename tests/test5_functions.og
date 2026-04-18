@@ -1,0 +1,60 @@
+# ============================================
+# Test 5: Functions, Control Flow, Keywords
+# Tests: fun, return, if/else, while, break,
+#        continue, try/except, all keywords
+# ============================================
+
+# Function definition with parameters and return type
+fun add(a: int, b: int): int {
+    return a + b;
+}
+
+# Function with recursion
+fun factorial(n: int): int {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+# Function with string operations
+fun greet(name: string): string {
+    return "Hello, " ++ name ++ "!";
+}
+
+# While loop with break and continue
+int i = 0;
+while (i < 100) {
+    if (i == 50) {
+        break;
+    }
+    if (i % 2 == 0) {
+        i = i + 1;
+        continue;
+    }
+    i = i + 1;
+}
+
+# If-else chain
+int score = 85;
+string grade;
+if (score >= 90) {
+    grade = "A";
+} else {
+    grade = "B";
+}
+
+# Try-except block
+try {
+    int data = parseInt("not_a_number");
+    println(str(data));
+} except {
+    println("Error: parse failed");
+    int data = 0;
+}
+
+# Function calls
+int result = add(10, 20);
+int fact5 = factorial(5);
+string greeting = greet("Orange");
+println(greeting);

@@ -1,0 +1,8 @@
+# A4 Test 10: unsupported/diagnostic path
+# Dict literals and try/except trigger codegen diagnostics while parser succeeds.
+dict profile = {"name": "orange", "score": 10};
+try {
+    int x = parseInt("abc");
+} except {
+    int x = 0;
+}

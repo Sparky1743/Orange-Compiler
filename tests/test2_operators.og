@@ -1,0 +1,43 @@
+# ============================================
+# Test 2: All Operators and Delimiters
+# Tests: arithmetic, relational, logic, string,
+#        assignment, structural delimiters
+# ============================================
+
+# Arithmetic operators
+int a = 10 + 5;
+int b = 20 - 3;
+int c = 4 * 7;
+int d = 100 / 10;
+int e = 17 % 5;
+int f = 2 ** 8;
+
+# Relational operators
+bool r1 = a < b;
+bool r2 = a > b;
+bool r3 = a <= b;
+bool r4 = a >= b;
+bool r5 = a == b;
+bool r6 = a != b;
+
+# Logical operators (keyword-based)
+bool logic1 = true and false;
+bool logic2 = true or false;
+
+# Assignment operator
+int counter = 0;
+counter = counter + 1;
+
+# String concatenation
+string greeting = "Hello" ++ " " ++ "World";
+
+# Longest match tests:
+# ** should be OP_POW, not two OP_MUL
+int power = 3 ** 4;
+# ++ should be OP_CONCAT, not two OP_PLUS
+string joined = "foo" ++ "bar";
+# <= should be OP_LE, not OP_LT + OP_ASSIGN
+bool check = 5 <= 10;
+
+# All delimiters in context
+int[] arr = [1, 2, 3];

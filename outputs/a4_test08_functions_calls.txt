@@ -1,0 +1,65 @@
+========================================================
+  Orange Syntax + Intermediate Code Generator (A4)
+  File: tests/a4_test08_functions_calls.og
+========================================================
+
+  Parse completed successfully (no errors).
+
+
+========================================================
+  Input Source Program
+========================================================
+     1 | # A4 Test 08: functions, return, and calls
+     2 | fun add(a: int, b: int): int {
+     3 |     return a + b;
+     4 | }
+     5 | 
+     6 | fun square(x: int): int {
+     7 |     return x * x;
+     8 | }
+     9 | 
+    10 | int p = add(10, 20);
+    11 | int q = square(p);
+========================================================
+
+========================================================
+  Generated Intermediate Code (3AC Quadruples)
+========================================================
+  Row  | op                   | arg1                 | arg2                 | result              
+  ------+----------------------+----------------------+----------------------+----------------------
+  1    | func_begin           | add                  | -                    | -                   
+  2    | param_decl           | a                    | -                    | -                   
+  3    | param_decl           | b                    | -                    | -                   
+  4    | +                    | a                    | b                    | t1                  
+  5    | return               | t1                   | -                    | -                   
+  6    | func_end             | add                  | -                    | -                   
+  7    | func_begin           | square               | -                    | -                   
+  8    | param_decl           | x                    | -                    | -                   
+  9    | *                    | x                    | x                    | t2                  
+  10   | return               | t2                   | -                    | -                   
+  11   | func_end             | square               | -                    | -                   
+  12   | decl                 | int                  | -                    | p                   
+  13   | param                | 10                   | -                    | -                   
+  14   | param                | 20                   | -                    | -                   
+  15   | call                 | add                  | 2                    | t3                  
+  16   | =                    | t3                   | -                    | p                   
+  17   | decl                 | int                  | -                    | q                   
+  18   | param                | p                    | -                    | -                   
+  19   | call                 | square               | 1                    | t4                  
+  20   | =                    | t4                   | -                    | q                   
+========================================================
+
+========================================================
+  Additional Compiler Information
+========================================================
+  Parser type      : LALR(1)
+  Generator        : GNU Bison
+  Grammar          : Conflict-free (resolved from A2)
+  Conflicts fixed  : 2 (1 reduce/reduce, 1 shift/reduce)
+  Error recovery   : Panic-mode (sync on SEMICOLON)
+  AST nodes        : 39 types defined
+  Derivation steps : 76 reductions recorded
+  IR format        : 3AC quadruples (op,arg1,arg2,result)
+  IR rows          : 20
+  Codegen issues   : 0
+========================================================
